@@ -1,0 +1,14 @@
+{
+  "pouOffsets": {
+    "TempPrinter": {
+      "kind": "FUNCTION_BLOCK",
+      "startLine": 1,
+      "endLine": 291
+    },
+    "main": {
+      "kind": "PROGRAM",
+      "startLine": 293,
+      "endLine": 462
+    }
+  }
+}

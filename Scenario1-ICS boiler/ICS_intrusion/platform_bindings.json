@@ -1,0 +1,9 @@
+{
+  "binding_version": "1.0",
+  "targets": {
+    "boiler": {
+      "adapter": "openplc_modbus",
+      "configuration": "ics_intrusion"
+    }
+  }
+}

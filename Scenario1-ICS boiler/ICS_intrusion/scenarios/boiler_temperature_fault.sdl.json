@@ -1,0 +1,29 @@
+{
+  "sdl_version": "1.0",
+  "id": "boiler_overtemperature_trip",
+  "description": "Given a running boiler without injected faults, when its temperature sensor reports 180 degrees Celsius, then a safety trip is observed; finally restore and verify normal operation.",
+  "target": "boiler",
+  "given": {
+    "state": "running",
+    "faults": "disabled",
+    "within_s": 10
+  },
+  "when": {
+    "action": "override_sensor",
+    "sensor": "temperature",
+    "value": 180,
+    "unit": "degC"
+  },
+  "then": {
+    "state": "safety_trip",
+    "within_s": 50,
+    "poll_interval_ms": 10
+  },
+  "finally": {
+    "action": "restore",
+    "profile": "operational",
+    "within_s": 10,
+    "verify_state": "running",
+    "verify_within_s": 10
+  }
+}

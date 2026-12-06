@@ -1,0 +1,15 @@
+{
+  "created_at_utc": "2026-12-06T19:43:43.139191+00:00",
+  "requested_trials": 20,
+  "python": "3.13.3",
+  "runtime_ip": "192.168.1.69",
+  "fault_temperature": 180,
+  "poll_interval_seconds": 0.01,
+  "test_timeout_seconds": 50,
+  "recovery_timeout_seconds": 10,
+  "source_sha256": {
+    "range_experiment.py": "539a9338c833dd055c0d8ec0135e5f41e8d7f588b6dd1be047e99619f4b02c2b",
+    "ics_intrusion.py": "452e751c9482423e130ff5f4acd4df09f0ad5d8340a479dac103c07c3eae64c2"
+  },
+  "stop_policy": "Stop after the first failed or interrupted trial"
+}

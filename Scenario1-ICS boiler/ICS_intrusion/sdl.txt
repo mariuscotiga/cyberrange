@@ -1,0 +1,24 @@
+sdl.py
+
+This script translates a structured Scenario Description Language (SDL) JSON
+document into a platform-independent execution plan. The scenario expresses
+Given (initial conditions), When (sensor override), Then (expected safety
+trip), and Finally (recovery and verification). Structured fields determine
+execution; the description field is explanatory text.
+
+compile_scenario() validates the version, required fields, supported behavior,
+numeric values, timeouts, and polling interval. It produces logical operations
+such as runtime.prepare, tool.initialize, sensor.override, state.await,
+state.restore, and tool.close, grouped into orchestration, execution, and cleanup.
+
+By default, the command prints the plan without contacting a PLC. --output
+saves it to a new file. --execute requires --bindings and --results, loads the
+OpenPLC adapter, and runs the plan. Recovery is attempted after any attempted
+injection, including partial failures. Cleanup records its own failures while
+preserving the original error, and attempts to close the tool connection.
+
+Execution saves scenario.json, plan.json, bindings.json, result.json, and
+timings.csv in a new results directory. A successful scenario returns exit
+code 0; a failed or interrupted scenario returns 1.
+
+Compile: python sdl.py scenarios/boiler_temperature_fault.sdl.json

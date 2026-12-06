@@ -1,0 +1,92 @@
+{
+  "plan_version": "1.0",
+  "scenario_id": "boiler_overtemperature_trip",
+  "target": "boiler",
+  
+  "orchestration": [
+    {
+      "id": "prepare",
+      "operation": "runtime.prepare",
+      "target": "boiler",
+      "phase": "orchestration_logic",
+      "parameters": {}
+    }
+  ],
+  "execution": [
+    {
+      "id": "connect",
+      "operation": "tool.initialize",
+      "target": "boiler",
+      "phase": "tool_initialization",
+      "parameters": {}
+    },
+    {
+      "id": "given",
+      "operation": "state.await",
+      "target": "boiler",
+      "phase": "baseline_verification",
+      "parameters": {
+        "state": "running",
+        "faults": "disabled",
+        "timeout_s": 10
+      }
+    },
+    {
+      "id": "when",
+      "operation": "sensor.override",
+      "target": "boiler",
+      "phase": "fault_injection",
+      "parameters": {
+        "sensor": "temperature",
+        "value": 180,
+        "unit": "degC"
+      }
+    },
+    {
+      "id": "then",
+      "operation": "state.await",
+      "target": "boiler",
+      "phase": "fault_detection",
+      "parameters": {
+        "state": "safety_trip",
+        "timeout_s": 50,
+        "poll_interval_s": 0.01
+      }
+    }
+  ],
+  "cleanup": [
+    {
+      "id": "restore",
+      "operation": "state.restore",
+      "target": "boiler",
+      "phase": "state_recovery",
+      "parameters": {
+        "profile": "operational",
+        "timeout_s": 10
+      }
+    },
+    {
+      "id": "verify",
+      "operation": "state.await",
+      "target": "boiler",
+      "phase": "recovery_verification",
+      "parameters": {
+        "state": "running",
+        "faults": "disabled",
+        "timeout_s": 10
+      }
+    },
+    {
+      "id": "disconnect",
+      "operation": "tool.close",
+      "target": "boiler",
+      "phase": "tool_close",
+      "parameters": {}
+    }
+  ],
+  "cleanup_policy": {
+    "restore": "after any attempted sensor override, including a partial failure",
+    "verify": "after successful restoration",
+    "disconnect": "always after entering the execution stage"
+  }
+}
